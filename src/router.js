@@ -6,49 +6,80 @@ import App from './App.vue'
 import SignIn from './views/SignIn.vue'
 import SignUp from './views/SignUp.vue'
 import Subscribe from './views/Subscribe.vue'
-import Jobs from './views/Jobs.vue'
 
 Vue.use(Router)
 
-export default new Router({
+const router = new Router({
   mode: 'history', // utilizar la API de History para rutas sin # en la URL
   routes: [
     {
       path: '/',
       name: 'home',
-      component: Home
+      redirect: '/festi-driver'
     },
     {
-      path: '/festi-sugest',
-      name: 'festi-sugest',
+      path: '/festi-driver',
+      name: 'festi-driver',
       component: App,
       children: [
         {
-          path: '/',
-          name: 'home',
-          component: Jobs
-        },
-        {
-          path: '/festival-universitario/signin',
+          path: '/festi-driver/signin',
           name: 'signin',
-          component: SignIn
+          component: SignIn,
+          meta: { requiresGuest: true }
         },
         {
-          path: '/festival-universitario/signup',
+          path: '/festi-driver/signup',
           name: 'signup',
-          component: SignUp
+          component: SignUp,
+          meta: { requiresGuest: true }
         },
         {
-          path: '/festi-sugest/subscribe',
+          path: '/festi-driver/subscribe',
           name: 'subscribe',
-          component: Subscribe
+          component: Subscribe,
+          meta: { requiresAuth: true }
         },
         {
-          path: '/festi-sugest/home',
+          path: '/festi-driver/home',
           name: 'home',
-          component: Jobs
+          component: Home,
+          meta: { requiresAuth: true }
         },
       ]
-    },
+    }
   ]
 })
+
+// Navigation guards
+router.beforeEach((to, from, next) => {
+  const isAuthenticated = router.app.$store?.getters.isAuthenticated || false;
+  
+  // Handle /festi-driver route specifically
+  if (to.path === '/festi-driver') {
+    if (isAuthenticated) {
+      next('/');
+    } else {
+      next('/festi-driver/signin');
+    }
+    return;
+  }
+  
+  if (to.matched.some(record => record.meta.requiresAuth)) {
+    if (!isAuthenticated) {
+      next('/festi-driver/signin');
+    } else {
+      next();
+    }
+  } else if (to.matched.some(record => record.meta.requiresGuest)) {
+    if (isAuthenticated) {
+      next('/festi-driver');
+    } else {
+      next();
+    }
+  } else {
+    next();
+  }
+});
+
+export default router

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="f-social-button d-flex justify-content-center gap-3">
+    <div class="f-social-button d-flex justify-content-center gap-3" @click="$emit('click')">
       <img src="@/assets/google.png" alt="">
       Google
     </div>
@@ -10,7 +10,7 @@
 <script>
 
 export default {
-  name: 'FButton',
+  name: 'FSocialButton',
   props: {
     type: {
       type: String,

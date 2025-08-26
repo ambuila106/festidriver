@@ -12,7 +12,7 @@
         <div class="border-top border-2 w-25"></div>
       </div>
 
-      <FSocialButton class="mt-3"></FSocialButton>
+      <FSocialButton class="mt-3" @click="signInWithGoogle"></FSocialButton>
 
     </div>
   </div>
@@ -22,10 +22,29 @@
 import FieldInput from '../components/FieldInput.vue';
 import FButton from '../components/FButton.vue';
 import FSocialButton from '../components/FSocialButton.vue';
+import { auth, googleProvider } from '../firebase';
+import { signInWithPopup } from 'firebase/auth';
 
 export default {
   name: 'SignIn',
-  components: { FieldInput, FButton, FSocialButton }
+  components: { FieldInput, FButton, FSocialButton },
+  methods: {
+    async signInWithGoogle() {
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+        console.log(user);
+        
+        // Update store with user data
+        this.$store.commit('SET_USER', user);
+        
+        this.$router.push('/festi-driver/home');
+      } catch (error) {
+        console.error('Google sign-in error:', error);
+        alert('No se pudo iniciar sesión con Google.');
+      }
+    }
+  }
 }
 </script>
 

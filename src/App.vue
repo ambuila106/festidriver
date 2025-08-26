@@ -1,13 +1,16 @@
 <template>
   <div id="app">
-    <router-view></router-view>
+    <router-view/>
   </div>
 </template>
 
 <script>
-
 export default {
   name: 'App',
+  async mounted() {
+    // Initialize authentication state
+    await this.$store.dispatch('initAuth');
+  }
 }
 </script>
 
@@ -19,5 +22,11 @@ export default {
   height: 100%;
   background-color: #000516;
   color: white;
+}
+
+
+
+html {
+  background-color: #000516;
 }
 </style>

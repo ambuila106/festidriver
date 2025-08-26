@@ -1,14 +1,21 @@
 import { initializeApp } from "firebase/app";
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAplj8hL_PtfeKwMXvBTKCMj9dQ_MzZFnA",
-  authDomain: "festi-suggest.firebaseapp.com",
-  projectId: "festi-suggest",
-  storageBucket: "festi-suggest.appspot.com",
-  messagingSenderId: "8797732753",
-  appId: "1:8797732753:web:18e5bff292900f88212430",
-  measurementId: "G-5Z6S6NZFZN"
+  apiKey: "AIzaSyBW57mXUElJTwCUk6Z6A3UnbLT_NAyO_1g",
+  authDomain: "festidriver.firebaseapp.com",
+  projectId: "festidriver",
+  storageBucket: "festidriver.firebasestorage.app",
+  messagingSenderId: "351040484888",
+  appId: "1:351040484888:web:3ecde95eaf4cae94ec356d",
+  measurementId: "G-JW85W8JF7D"
 }
 
 
-export default initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+
+// Firebase Auth (Google)
+export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
+
+export default app;
