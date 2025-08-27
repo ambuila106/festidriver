@@ -70,7 +70,7 @@ export default {
     async signOut() {
       const success = await this.$store.dispatch('signOut');
       if (success) {
-        this.$router.push('/festi-driver/signin');
+        this.$router.push('/festidriver/signin');
       }
     }
   }

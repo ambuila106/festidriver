@@ -15,33 +15,33 @@ const router = new Router({
     {
       path: '/',
       name: 'home',
-      redirect: '/festi-driver'
+      redirect: '/festidriver'
     },
     {
-      path: '/festi-driver',
-      name: 'festi-driver',
+      path: '/festidriver',
+      name: 'festidriver',
       component: App,
       children: [
         {
-          path: '/festi-driver/signin',
+          path: '/festidriver/signin',
           name: 'signin',
           component: SignIn,
           meta: { requiresGuest: true }
         },
         {
-          path: '/festi-driver/signup',
+          path: '/festidriver/signup',
           name: 'signup',
           component: SignUp,
           meta: { requiresGuest: true }
         },
         {
-          path: '/festi-driver/subscribe',
+          path: '/festidriver/subscribe',
           name: 'subscribe',
           component: Subscribe,
           meta: { requiresAuth: true }
         },
         {
-          path: '/festi-driver/home',
+          path: '/festidriver/home',
           name: 'home',
           component: Home,
           meta: { requiresAuth: true }
@@ -55,25 +55,15 @@ const router = new Router({
 router.beforeEach((to, from, next) => {
   const isAuthenticated = router.app.$store?.getters.isAuthenticated || false;
   
-  // Handle /festi-driver route specifically
-  if (to.path === '/festi-driver') {
-    if (isAuthenticated) {
-      next('/');
-    } else {
-      next('/festi-driver/signin');
-    }
-    return;
-  }
-  
   if (to.matched.some(record => record.meta.requiresAuth)) {
     if (!isAuthenticated) {
-      next('/festi-driver/signin');
+      next('/festidriver/signin');
     } else {
       next();
     }
   } else if (to.matched.some(record => record.meta.requiresGuest)) {
     if (isAuthenticated) {
-      next('/festi-driver');
+      next('/festidriver/home');
     } else {
       next();
     }

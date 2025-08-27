@@ -38,7 +38,7 @@ export default {
         // Update store with user data
         this.$store.commit('SET_USER', user);
         
-        this.$router.push('/festi-driver/home');
+        this.$router.push('/festidriver/home');
       } catch (error) {
         console.error('Google sign-in error:', error);
         alert('No se pudo iniciar sesión con Google.');
